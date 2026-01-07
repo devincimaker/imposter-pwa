@@ -10,7 +10,7 @@
       "Mobile-first responsive design foundation"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Dark theme with purple gradients as primary, green for CTAs"
   },
   {

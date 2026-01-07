@@ -8,6 +8,27 @@ Started: 2026-01-07
 - Colors: Purple primary, Green CTA, custom dark-* backgrounds
 - Mobile: 44px min touch targets, safe-area-insets
 
+- Routing: react-router-dom v7 BrowserRouter, `navigate(-1)` for back
+
+---
+
+## 2026-01-07 - US-002
+
+- **What was implemented**: React Router setup for game flow navigation
+- **Files changed**:
+  - `src/App.tsx` - Router configuration with BrowserRouter
+  - `src/pages/SetupPage.tsx` - Home/setup screen
+  - `src/pages/PlayersPage.tsx` - Player configuration screen
+  - `src/pages/DurationPage.tsx` - Timer duration selection
+  - `src/pages/PacksPage.tsx` - Word pack selection grid
+  - `src/pages/GamePage.tsx` - Active game placeholder
+  - `src/pages/ResultsPage.tsx` - Game results screen
+- **Learnings**:
+  - react-router-dom v7 works seamlessly with React 19
+  - `navigate(-1)` provides native back button behavior
+  - RouteGuard pattern for protecting routes and scroll restoration
+  - Catch-all route with `<Navigate>` for unknown paths
+
 ---
 
 ## 2026-01-07 - US-001

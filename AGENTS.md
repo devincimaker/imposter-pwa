@@ -22,15 +22,30 @@
 ## File Structure
 ```
 src/
-  App.tsx         - Main app component
+  App.tsx         - Router setup and app shell
   main.tsx        - React entry point
   index.css       - Tailwind + custom theme
   vite-env.d.ts   - Vite type declarations
+  pages/          - Route components
+    SetupPage.tsx   - Home/setup screen
+    PlayersPage.tsx - Player configuration
+    DurationPage.tsx- Timer duration selection
+    PacksPage.tsx   - Word pack selection
+    GamePage.tsx    - Active game screen
+    ResultsPage.tsx - Game results
+  components/     - Reusable UI components
 public/
   icons/          - PWA icons (SVG)
   favicon.svg     - Browser tab icon
   robots.txt      - SEO configuration
 ```
+
+## Routing
+- Uses react-router-dom v7 with BrowserRouter
+- Routes: `/` (setup), `/players`, `/duration`, `/packs`, `/game`, `/results`
+- Unknown routes redirect to `/` (setup)
+- Back button uses `navigate(-1)` for history-based navigation
+- RouteGuard component can be enhanced to protect game routes
 
 ## Color Palette
 - Primary: Purple shades (#6b21a8 base)
