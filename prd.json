@@ -253,7 +253,7 @@
       "Words appropriate for all ages"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Words in Spanish to match original app"
   },
   {

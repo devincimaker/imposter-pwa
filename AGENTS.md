@@ -37,6 +37,8 @@ src/
     gameStore.ts    - Game config + session stores
   data/           - Static data
     wordPacks.ts    - 8 word packs with 30+ words each
+  utils/          - Utility functions
+    gameLogic.ts    - Game init, role assignment, vote processing
   components/     - Reusable UI components
 public/
   icons/          - PWA icons (SVG)
@@ -57,6 +59,12 @@ public/
 - Session store: phase, roles, currentPlayerIndex, eliminatedPlayers
 - Helper hooks: `useCurrentPlayer`, `useRemainingImpostors`, etc.
 - Reset functionality via `resetSession()` and `resetConfig()`
+
+## Game Logic
+- `initializeGame()` handles: shuffle players, assign roles, pick secret word
+- Fisher-Yates shuffle for randomization
+- Impostors selected by random index from shuffled list
+- `processVote()` handles win condition checks after each vote
 
 ## Color Palette
 - Primary: Purple shades (#6b21a8 base)

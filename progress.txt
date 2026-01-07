@@ -11,6 +11,20 @@ Started: 2026-01-07
 - Routing: react-router-dom v7 BrowserRouter, `navigate(-1)` for back
 - State: Zustand stores for config + session, helper hooks for derived state
 - Data: Word packs in `src/data/wordPacks.ts` with `getRandomWord()` helper
+- Game: `initializeGame()` for role assignment, `processVote()` for win conditions
+
+---
+
+## 2026-01-07 - US-021
+
+- **What was implemented**: Game initialization and role assignment
+- **Files changed**:
+  - `src/utils/gameLogic.ts` - initializeGame, processVote, shuffle
+  - `src/pages/GamePage.tsx` - Card reveal flow with roles
+- **Learnings**:
+  - Fisher-Yates shuffle is simple and effective
+  - useEffect for one-time game initialization on mount
+  - Card reveal as tap-to-reveal (simpler than swipe for MVP)
 
 ---
 
