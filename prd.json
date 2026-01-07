@@ -555,8 +555,8 @@
       "Hint should help impostor blend in without knowing exact word"
     ],
     "priority": 2,
-    "passes": false,
-    "notes": "Required for hint mode feature"
+    "passes": true,
+    "notes": "Implemented in wordPacks.ts hints map and used by gameLogic.ts"
   },
   {
     "id": "US-043",
@@ -568,8 +568,8 @@
       "App works when added to home screen"
     ],
     "priority": 2,
-    "passes": false,
-    "notes": ""
+    "passes": true,
+    "notes": "Configured via vite-plugin-pwa with manifest and icons"
   },
   {
     "id": "US-044",
@@ -581,8 +581,8 @@
       "No network requests required during gameplay"
     ],
     "priority": 2,
-    "passes": false,
-    "notes": "Party game - often played without wifi"
+    "passes": true,
+    "notes": "Workbox precaches all static assets including word packs"
   },
   {
     "id": "US-045",
