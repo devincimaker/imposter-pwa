@@ -5,6 +5,7 @@ import { processVote } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
 import { useWakeLock } from '../hooks/useWakeLock'
+import { useFeedback } from '../hooks/useFeedback'
 
 export default function VotingPage() {
   const navigate = useNavigate()
@@ -13,6 +14,8 @@ export default function VotingPage() {
 
   // Keep screen awake during voting
   useWakeLock(true)
+
+  const { feedback } = useFeedback()
 
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null)
   const [showExitDialog, setShowExitDialog] = useState(false)
@@ -23,6 +26,9 @@ export default function VotingPage() {
 
   const handleVote = () => {
     if (!selectedPlayerId) return
+
+    // Play vote sound
+    feedback.vote()
 
     const result = processVote(selectedPlayerId, players, playerRoles, eliminatedPlayerIds)
     eliminatePlayer(selectedPlayerId)

@@ -1,25 +1,30 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
+import { useFeedback } from '../hooks/useFeedback'
 
 export default function CountdownPage() {
   const navigate = useNavigate()
   const { players } = useGameConfig()
   const { firstPlayerIndex, setPhase } = useGameSession()
+  const { feedback } = useFeedback()
   const [count, setCount] = useState(3)
 
   const firstPlayer = players[firstPlayerIndex] || players[0]
 
   useEffect(() => {
     if (count > 0) {
+      // Play countdown beep
+      feedback.countdown(count as 3 | 2 | 1)
       const timer = setTimeout(() => setCount(count - 1), 1000)
       return () => clearTimeout(timer)
     } else {
-      // Countdown finished, go to discussion
+      // Countdown finished, play go sound and navigate
+      feedback.go()
       setPhase('discussion')
       navigate('/game/discussion')
     }
-  }, [count, navigate, setPhase])
+  }, [count, navigate, setPhase, feedback])
 
   return (
     <div className="min-h-screen gradient-purple-radial safe-top safe-bottom page-enter">

@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
 import { useWakeLock } from '../hooks/useWakeLock'
+import { useFeedback } from '../hooks/useFeedback'
 
 export default function DiscussionPage() {
   const navigate = useNavigate()
@@ -13,11 +14,14 @@ export default function DiscussionPage() {
   // Keep screen awake during discussion
   useWakeLock(true)
 
+  const { feedback } = useFeedback()
+
   const totalSeconds = duration * 60
   const [timeLeft, setTimeLeft] = useState(totalSeconds)
   const [isRunning, setIsRunning] = useState(true)
   const [showExitDialog, setShowExitDialog] = useState(false)
   const [showHelpModal, setShowHelpModal] = useState(false)
+  const timerEndedRef = useRef(false)
 
   // Timer countdown
   useEffect(() => {
@@ -27,6 +31,11 @@ export default function DiscussionPage() {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           setIsRunning(false)
+          // Play timer end sound once
+          if (!timerEndedRef.current) {
+            timerEndedRef.current = true
+            feedback.timerEnd()
+          }
           return 0
         }
         return prev - 1
@@ -34,7 +43,7 @@ export default function DiscussionPage() {
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [isRunning, timeLeft])
+  }, [isRunning, timeLeft, feedback])
 
   const minutes = Math.floor(timeLeft / 60)
   const seconds = timeLeft % 60

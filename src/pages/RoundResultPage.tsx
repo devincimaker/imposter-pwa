@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useGameSession } from '../store/gameStore'
 import type { Player } from '../store/gameStore'
 import ExitGameDialog from '../components/ExitGameDialog'
+import { useFeedback } from '../hooks/useFeedback'
 
 interface RoundResultState {
   eliminatedPlayer: Player
@@ -14,9 +15,23 @@ export default function RoundResultPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { setPhase } = useGameSession()
+  const { feedback } = useFeedback()
   const [showExitDialog, setShowExitDialog] = useState(false)
+  const feedbackPlayedRef = useRef(false)
 
   const state = location.state as RoundResultState | null
+
+  // Play feedback sound on mount
+  useEffect(() => {
+    if (!feedbackPlayedRef.current && state) {
+      feedbackPlayedRef.current = true
+      if (state.wasImpostor) {
+        feedback.caught()
+      } else {
+        feedback.wrongVote()
+      }
+    }
+  }, [state, feedback])
 
   if (!state) {
     navigate('/')

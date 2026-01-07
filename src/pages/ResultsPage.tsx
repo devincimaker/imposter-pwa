@@ -1,6 +1,8 @@
+import { useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import type { Player } from '../store/gameStore'
+import { useFeedback } from '../hooks/useFeedback'
 
 interface ResultsState {
   civiliansWin: boolean
@@ -14,10 +16,24 @@ export default function ResultsPage() {
   const location = useLocation()
   const { players } = useGameConfig()
   const { playerRoles, roundNumber, secretWord: storeSecretWord, resetSession } = useGameSession()
+  const { feedback } = useFeedback()
+  const feedbackPlayedRef = useRef(false)
 
   const state = location.state as ResultsState | null
   const civiliansWin = state?.civiliansWin ?? true
   const secretWord = state?.secretWord || storeSecretWord
+
+  // Play victory/defeat sound on mount
+  useEffect(() => {
+    if (!feedbackPlayedRef.current) {
+      feedbackPlayedRef.current = true
+      if (civiliansWin) {
+        feedback.victory()
+      } else {
+        feedback.defeat()
+      }
+    }
+  }, [civiliansWin, feedback])
 
   // Find all impostors
   const impostors = playerRoles

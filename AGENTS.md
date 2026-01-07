@@ -143,3 +143,11 @@ const strokeDashoffset = circumference * (1 - progress)
 - Auto-reacquires lock on visibility change (tab switch)
 - Gracefully handles unsupported browsers
 - Release lock in useEffect cleanup
+
+## Sound Effects (Web Audio API)
+- `src/utils/audio.ts` - Web Audio API sound generator
+- No external audio files - sounds generated programmatically
+- `sounds` object with methods: countdownBeep, countdownGo, timerEnd, victory, defeat, etc.
+- `haptics` object wraps Vibration API: tap, medium, strong, success, error, alert
+- `useFeedback` hook in `src/hooks/useFeedback.ts` respects user settings
+- Settings stored in `src/store/settingsStore.ts` with persistence

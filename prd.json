@@ -622,8 +622,8 @@
       "Mute option in settings"
     ],
     "priority": 3,
-    "passes": false,
-    "notes": "Enhances party game atmosphere"
+    "passes": true,
+    "notes": "Web Audio API for sounds, Vibration API for haptics. Settings store in settingsStore.ts"
   },
   {
     "id": "US-048",

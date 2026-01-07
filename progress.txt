@@ -15,6 +15,28 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-047
+
+- **What was implemented**: Sound effects and haptic feedback
+- **Files changed**:
+  - `src/store/settingsStore.ts` - Settings store for sound/vibration toggles
+  - `src/utils/audio.ts` - Web Audio API sound generator and Vibration API
+  - `src/hooks/useFeedback.ts` - Hook to play feedback respecting settings
+  - `src/pages/CountdownPage.tsx` - Countdown beeps
+  - `src/pages/GamePage.tsx` - Card reveal sound
+  - `src/pages/DiscussionPage.tsx` - Timer end alert
+  - `src/pages/VotingPage.tsx` - Vote confirmation sound
+  - `src/pages/RoundResultPage.tsx` - Caught/wrong vote sounds
+  - `src/pages/ResultsPage.tsx` - Victory/defeat sounds
+- **Learnings**:
+  - Web Audio API generates sounds without audio files
+  - `AudioContext.resume()` needed for autoplay policy
+  - `navigator.vibrate([pattern])` for haptic patterns
+  - useRef prevents duplicate feedback on re-renders
+  - useCallback in useFeedback prevents effect re-runs
+
+---
+
 ## 2026-01-07 - US-046
 
 - **What was implemented**: Screen wake lock during game

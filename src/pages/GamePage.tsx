@@ -5,6 +5,7 @@ import { initializeGame } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
 import { useWakeLock } from '../hooks/useWakeLock'
+import { useFeedback } from '../hooks/useFeedback'
 
 export default function GamePage() {
   const navigate = useNavigate()
@@ -13,6 +14,8 @@ export default function GamePage() {
 
   // Keep screen awake during gameplay
   useWakeLock(true)
+
+  const { feedback } = useFeedback()
 
   const [shuffledPlayers, setShuffledPlayers] = useState<Player[]>([])
   const [cardRevealed, setCardRevealed] = useState(false)
@@ -39,6 +42,7 @@ export default function GamePage() {
   const isLastPlayer = currentPlayerIndex === players.length - 1
 
   const handleRevealCard = () => {
+    feedback.reveal()
     setCardRevealed(true)
   }
 
