@@ -72,3 +72,35 @@ public/
 - Dark backgrounds: Custom dark-* colors (#0f0a1a to #3b2252)
 - Civilian role: Blue (#3b82f6)
 - Impostor role: Red (#ef4444)
+
+## Game Flow Pages
+- CountdownPage: 3-2-1 countdown with first player announcement
+- DiscussionPage: Circular SVG timer with countdown
+- VotingPage: 2-column player grid selection
+- RoundResultPage: Shows vote outcome (impostor caught vs civilian eliminated)
+- ResultsPage: Final game outcome with winner
+
+## SVG Timer Pattern
+```tsx
+// Circular countdown timer using SVG stroke-dasharray
+const circumference = 2 * Math.PI * 120 // radius = 120
+const progress = timeRemaining / totalTime
+const strokeDashoffset = circumference * (1 - progress)
+
+<circle
+  r="120"
+  cx="150"
+  cy="150"
+  strokeDasharray={circumference}
+  strokeDashoffset={strokeDashoffset}
+  transform="rotate(-90 150 150)"
+/>
+```
+
+## Navigation Between Game Phases
+- `/game` → Card reveal flow
+- `/game/countdown` → 3-2-1 countdown
+- `/game/discussion` → Timer countdown
+- `/game/voting` → Player selection
+- `/game/result` → Round outcome (continue or final)
+- `/results` → Final game results

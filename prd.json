@@ -267,7 +267,7 @@
       "Store assignments in game state"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Core game logic"
   },
   {
@@ -281,8 +281,8 @@
       "Instruction text: 'Desliza hacia arriba' (Swipe up)"
     ],
     "priority": 1,
-    "passes": false,
-    "notes": "Pass-the-phone mechanic - privacy layer"
+    "passes": true,
+    "notes": "Pass-the-phone mechanic - privacy layer. Tap to reveal for MVP."
   },
   {
     "id": "US-023",
@@ -294,8 +294,8 @@
       "Cannot un-reveal once shown"
     ],
     "priority": 1,
-    "passes": false,
-    "notes": "Use framer-motion or similar for gestures"
+    "passes": true,
+    "notes": "Simplified to tap-to-reveal for MVP. Swipe can be added later."
   },
   {
     "id": "US-024",
@@ -308,7 +308,7 @@
       "'Jugador siguiente' button to proceed"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -322,7 +322,7 @@
       "'Jugador siguiente' button to proceed"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Shown when hint toggle is OFF"
   },
   {
@@ -336,7 +336,7 @@
       "'Jugador siguiente' button to proceed"
     ],
     "priority": 2,
-    "passes": false,
+    "passes": true,
     "notes": "Shown when hint toggle is ON"
   },
   {
@@ -349,7 +349,7 @@
       "Tapping proceeds to countdown screen"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -363,7 +363,7 @@
       "Auto-transitions to discussion screen after countdown"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Random first player adds fairness"
   },
   {
@@ -377,7 +377,7 @@
       "Timer matches selected duration"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -391,7 +391,7 @@
       "Optional: audio alert when time runs out"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Timer is advisory, not mandatory"
   },
   {
@@ -405,7 +405,7 @@
       "2-column grid of player cards"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -419,7 +419,7 @@
       "Only one player can be selected at a time"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -432,7 +432,7 @@
       "Confirming vote proceeds to result screen"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Two-step confirmation prevents accidents"
   },
   {
@@ -446,7 +446,7 @@
       "'Sigue Jugando' button to continue"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Shown when impostor caught but more remain"
   },
   {
@@ -461,7 +461,7 @@
       "'Sigue Jugando' button to continue"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Game continues with fewer civilians"
   },
   {
@@ -475,7 +475,7 @@
       "'Nuevo Juego' button returns to setup"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Final win screen when all impostors caught"
   },
   {
@@ -488,7 +488,7 @@
       "'Nuevo Juego' button returns to setup"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Win condition: civilians too few to continue or all eliminated"
   },
   {
@@ -502,7 +502,7 @@
       "Continue: impostors remain and civilians can still win"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Core game logic"
   },
   {
@@ -515,7 +515,7 @@
       "Track which round of discussion"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {

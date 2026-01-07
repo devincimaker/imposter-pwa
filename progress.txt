@@ -15,6 +15,24 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-028 to US-039
+
+- **What was implemented**: Discussion and voting game flow
+- **Files changed**:
+  - `src/pages/CountdownPage.tsx` - 3-2-1 countdown before discussion
+  - `src/pages/DiscussionPage.tsx` - Circular timer with SVG progress
+  - `src/pages/VotingPage.tsx` - Player grid selection with confirmation
+  - `src/pages/RoundResultPage.tsx` - Vote outcome screens
+  - `src/pages/ResultsPage.tsx` - Final game results with winner
+  - `src/App.tsx` - Added new game flow routes
+- **Learnings**:
+  - SVG stroke-dasharray/dashoffset for circular timer animation
+  - useEffect cleanup for interval timers is essential
+  - Pass state via navigate() for vote results context
+  - Split routes by game phase: /game/countdown, /game/discussion, etc.
+
+---
+
 ## 2026-01-07 - US-021
 
 - **What was implemented**: Game initialization and role assignment

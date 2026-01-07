@@ -5,6 +5,10 @@ import PlayersPage from './pages/PlayersPage'
 import DurationPage from './pages/DurationPage'
 import PacksPage from './pages/PacksPage'
 import GamePage from './pages/GamePage'
+import CountdownPage from './pages/CountdownPage'
+import DiscussionPage from './pages/DiscussionPage'
+import VotingPage from './pages/VotingPage'
+import RoundResultPage from './pages/RoundResultPage'
 import ResultsPage from './pages/ResultsPage'
 
 // Component to handle deep link protection
@@ -37,6 +41,10 @@ function AppRoutes() {
 
         {/* Game routes */}
         <Route path="/game" element={<GamePage />} />
+        <Route path="/game/countdown" element={<CountdownPage />} />
+        <Route path="/game/discussion" element={<DiscussionPage />} />
+        <Route path="/game/voting" element={<VotingPage />} />
+        <Route path="/game/result" element={<RoundResultPage />} />
         <Route path="/results" element={<ResultsPage />} />
 
         {/* Catch-all: redirect unknown routes to setup */}

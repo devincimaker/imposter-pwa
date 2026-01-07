@@ -1,0 +1,85 @@
+import { useNavigate, useLocation } from 'react-router-dom'
+import { useGameSession } from '../store/gameStore'
+import type { Player } from '../store/gameStore'
+
+interface RoundResultState {
+  eliminatedPlayer: Player
+  wasImpostor: boolean
+  remainingImpostors: number
+}
+
+export default function RoundResultPage() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { setPhase } = useGameSession()
+
+  const state = location.state as RoundResultState | null
+
+  if (!state) {
+    navigate('/')
+    return null
+  }
+
+  const { eliminatedPlayer, wasImpostor, remainingImpostors } = state
+
+  const handleContinue = () => {
+    setPhase('discussion')
+    navigate('/game/discussion')
+  }
+
+  return (
+    <div className="min-h-screen gradient-purple-radial safe-top safe-bottom">
+      <div className="container mx-auto px-4 py-8 max-w-md h-screen flex flex-col items-center justify-center">
+        <div className="text-center">
+          {wasImpostor ? (
+            // Caught an impostor
+            <>
+              <span className="text-8xl mb-6 block">🎯</span>
+              <h2 className="text-3xl font-bold text-white mb-2">
+                ¡Has pillado a un Impostor!
+              </h2>
+              <p className="text-purple-300 mb-8">
+                {remainingImpostors > 0
+                  ? `Solo queda ${remainingImpostors} por atrapar`
+                  : '¡Era el último!'}
+              </p>
+            </>
+          ) : (
+            // Wrong vote - civilian eliminated
+            <>
+              <span className="text-8xl mb-6 block">😓</span>
+              <h2 className="text-3xl font-bold text-white mb-2">
+                ¡Respuesta incorrecta!
+              </h2>
+              <p className="text-purple-300 mb-8">Has eliminado a un Civil</p>
+            </>
+          )}
+
+          <div className="card mb-8">
+            <div className="flex items-center justify-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center">
+                <span className="text-white text-xl">👤</span>
+              </div>
+              <div className="text-left">
+                <p className="text-white font-semibold">{eliminatedPlayer.name}</p>
+                <p className={wasImpostor ? 'text-red-400' : 'text-blue-400'}>
+                  {wasImpostor ? 'Era Impostor' : 'Era Civil'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {!wasImpostor && (
+            <p className="text-yellow-400 text-sm mb-8">
+              El impostor sigue entre vosotros...
+            </p>
+          )}
+
+          <button onClick={handleContinue} className="btn btn-primary w-full">
+            Sigue Jugando
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

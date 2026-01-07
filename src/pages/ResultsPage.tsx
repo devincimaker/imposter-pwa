@@ -1,7 +1,34 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { useGameConfig, useGameSession } from '../store/gameStore'
+import type { Player } from '../store/gameStore'
+
+interface ResultsState {
+  civiliansWin: boolean
+  eliminatedPlayer?: Player
+  wasImpostor?: boolean
+  secretWord?: string
+}
 
 export default function ResultsPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const { players } = useGameConfig()
+  const { playerRoles, roundNumber, secretWord: storeSecretWord, resetSession } = useGameSession()
+
+  const state = location.state as ResultsState | null
+  const civiliansWin = state?.civiliansWin ?? true
+  const secretWord = state?.secretWord || storeSecretWord
+
+  // Find all impostors
+  const impostors = playerRoles
+    .filter(r => r.isImpostor)
+    .map(r => players.find(p => p.id === r.playerId))
+    .filter(Boolean) as Player[]
+
+  const handleNewGame = () => {
+    resetSession()
+    navigate('/')
+  }
 
   return (
     <div className="min-h-screen gradient-purple-radial safe-top safe-bottom">
@@ -9,7 +36,7 @@ export default function ResultsPage() {
         {/* Header */}
         <header className="flex items-center justify-between mb-8">
           <button
-            onClick={() => navigate('/')}
+            onClick={handleNewGame}
             className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
           >
             <span className="text-xl">✕</span>
@@ -17,33 +44,51 @@ export default function ResultsPage() {
           <div className="flex-1 text-center">
             <span className="text-purple-300 text-sm">Resultados</span>
           </div>
-          <div className="w-11" /> {/* Spacer */}
+          <div className="w-11" />
         </header>
 
-        {/* Results content placeholder */}
+        {/* Results content */}
         <main className="flex-1 flex flex-col items-center justify-center">
           <div className="text-center mb-8">
-            <span className="text-8xl mb-6 block">🎉</span>
-            <h2 className="text-3xl font-bold text-white mb-2">
-              ¡Victoria!
-            </h2>
-            <p className="text-purple-300">Ganan los Civiles</p>
+            {civiliansWin ? (
+              <>
+                <span className="text-8xl mb-6 block">🎉</span>
+                <h2 className="text-3xl font-bold text-white mb-2">
+                  ¡Has pillado a los Impostores!
+                </h2>
+                <p className="text-green-400 text-xl">¡Victoria! Ganan los Civiles</p>
+              </>
+            ) : (
+              <>
+                <span className="text-8xl mb-6 block">🕵️</span>
+                <h2 className="text-3xl font-bold text-white mb-2">
+                  ¡Los Impostores ganan!
+                </h2>
+                <p className="text-red-400 text-xl">Los civiles han sido engañados</p>
+              </>
+            )}
           </div>
 
           <div className="card w-full">
             <h3 className="text-lg font-semibold text-white mb-4">Resumen del juego</h3>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between items-center">
                 <span className="text-purple-300">Palabra secreta:</span>
-                <span className="text-white font-medium">Pizza</span>
+                <span className="text-white font-semibold text-lg">{secretWord || 'N/A'}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between items-start">
                 <span className="text-purple-300">Impostores:</span>
-                <span className="text-red-400 font-medium">Jugador 3</span>
+                <div className="text-right">
+                  {impostors.map((impostor) => (
+                    <p key={impostor.id} className="text-red-400 font-medium">
+                      {impostor.name}
+                    </p>
+                  ))}
+                </div>
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-300">Rondas jugadas:</span>
-                <span className="text-white font-medium">2</span>
+                <span className="text-white font-medium">{roundNumber}</span>
               </div>
             </div>
           </div>
@@ -51,10 +96,7 @@ export default function ResultsPage() {
 
         {/* Footer */}
         <footer>
-          <button
-            onClick={() => navigate('/')}
-            className="btn btn-primary w-full"
-          >
+          <button onClick={handleNewGame} className="btn btn-primary w-full">
             Nuevo Juego
           </button>
         </footer>
