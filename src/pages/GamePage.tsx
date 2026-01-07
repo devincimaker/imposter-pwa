@@ -4,11 +4,15 @@ import { useGameConfig, useGameSession, type Player } from '../store/gameStore'
 import { initializeGame } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
+import { useWakeLock } from '../hooks/useWakeLock'
 
 export default function GamePage() {
   const navigate = useNavigate()
   const { players, selectedPackIds, impostorCount, hintMode } = useGameConfig()
   const { isActive, playerRoles, currentPlayerIndex, startGame, setPhase, nextPlayer } = useGameSession()
+
+  // Keep screen awake during gameplay
+  useWakeLock(true)
 
   const [shuffledPlayers, setShuffledPlayers] = useState<Player[]>([])
   const [cardRevealed, setCardRevealed] = useState(false)

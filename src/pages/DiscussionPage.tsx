@@ -3,11 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
+import { useWakeLock } from '../hooks/useWakeLock'
 
 export default function DiscussionPage() {
   const navigate = useNavigate()
   const { duration } = useGameConfig()
   const { setPhase } = useGameSession()
+
+  // Keep screen awake during discussion
+  useWakeLock(true)
 
   const totalSeconds = duration * 60
   const [timeLeft, setTimeLeft] = useState(totalSeconds)

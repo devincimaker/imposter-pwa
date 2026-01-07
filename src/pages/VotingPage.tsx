@@ -4,11 +4,15 @@ import { useGameConfig, useGameSession } from '../store/gameStore'
 import { processVote } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
+import { useWakeLock } from '../hooks/useWakeLock'
 
 export default function VotingPage() {
   const navigate = useNavigate()
   const { players } = useGameConfig()
   const { playerRoles, eliminatedPlayerIds, eliminatePlayer, setPhase, endGame, secretWord } = useGameSession()
+
+  // Keep screen awake during voting
+  useWakeLock(true)
 
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null)
   const [showExitDialog, setShowExitDialog] = useState(false)

@@ -607,8 +607,8 @@
       "Released when game ends or app backgrounded"
     ],
     "priority": 3,
-    "passes": false,
-    "notes": "Prevents screen timeout during discussion"
+    "passes": true,
+    "notes": "useWakeLock hook used in GamePage, DiscussionPage, VotingPage"
   },
   {
     "id": "US-047",

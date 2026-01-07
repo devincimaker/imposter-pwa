@@ -15,6 +15,22 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-046
+
+- **What was implemented**: Screen wake lock during game
+- **Files changed**:
+  - `src/hooks/useWakeLock.ts` - Custom hook for Wake Lock API
+  - `src/pages/GamePage.tsx` - Added useWakeLock hook
+  - `src/pages/DiscussionPage.tsx` - Added useWakeLock hook
+  - `src/pages/VotingPage.tsx` - Added useWakeLock hook
+- **Learnings**:
+  - `navigator.wakeLock.request('screen')` returns WakeLockSentinel
+  - Must re-acquire lock on `visibilitychange` when tab becomes visible
+  - useRef stores sentinel to release in cleanup
+  - Feature detection with `'wakeLock' in navigator`
+
+---
+
 ## 2026-01-07 - US-041
 
 - **What was implemented**: Help/rules modal

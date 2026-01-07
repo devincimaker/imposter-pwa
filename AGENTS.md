@@ -136,3 +136,10 @@ const strokeDashoffset = circumference * (1 - progress)
 - `HelpModal` component with `phase` prop for context-sensitive help
 - `helpContent` object maps GamePhase to title + content array
 - Reused across GamePage, DiscussionPage, VotingPage
+
+## Screen Wake Lock API
+- `useWakeLock(enabled)` hook in `src/hooks/useWakeLock.ts`
+- Keeps screen on during active gameplay phases
+- Auto-reacquires lock on visibility change (tab switch)
+- Gracefully handles unsupported browsers
+- Release lock in useEffect cleanup
