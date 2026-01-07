@@ -33,6 +33,8 @@ src/
     PacksPage.tsx   - Word pack selection
     GamePage.tsx    - Active game screen
     ResultsPage.tsx - Game results
+  store/          - Zustand state management
+    gameStore.ts    - Game config + session stores
   components/     - Reusable UI components
 public/
   icons/          - PWA icons (SVG)
@@ -46,6 +48,13 @@ public/
 - Unknown routes redirect to `/` (setup)
 - Back button uses `navigate(-1)` for history-based navigation
 - RouteGuard component can be enhanced to protect game routes
+
+## State Management (Zustand)
+- Two stores: `useGameConfig` (configuration) and `useGameSession` (active game)
+- Config store: players, duration, selectedPackIds, impostorCount, hintMode
+- Session store: phase, roles, currentPlayerIndex, eliminatedPlayers
+- Helper hooks: `useCurrentPlayer`, `useRemainingImpostors`, etc.
+- Reset functionality via `resetSession()` and `resetConfig()`
 
 ## Color Palette
 - Primary: Purple shades (#6b21a8 base)

@@ -9,6 +9,24 @@ Started: 2026-01-07
 - Mobile: 44px min touch targets, safe-area-insets
 
 - Routing: react-router-dom v7 BrowserRouter, `navigate(-1)` for back
+- State: Zustand stores for config + session, helper hooks for derived state
+
+---
+
+## 2026-01-07 - US-003
+
+- **What was implemented**: Game state management with Zustand
+- **Files changed**:
+  - `src/store/gameStore.ts` - Config + session stores with types
+  - `src/pages/SetupPage.tsx` - Connected to config store
+  - `src/pages/PlayersPage.tsx` - Full CRUD for players
+  - `src/pages/DurationPage.tsx` - Duration selection with store
+  - `src/pages/PacksPage.tsx` - Pack selection with togglePack
+- **Learnings**:
+  - Zustand v5 works great with React 19
+  - Split stores by domain (config vs session) for clarity
+  - Helper hooks like `useCurrentPlayer` derive state cleanly
+  - `create<State & Actions>` pattern keeps types tight
 
 ---
 

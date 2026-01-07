@@ -1,10 +1,18 @@
 import { useNavigate } from 'react-router-dom'
+import { useGameConfig } from '../store/gameStore'
 
 const durations = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 export default function DurationPage() {
   const navigate = useNavigate()
-  const selectedDuration = 5
+  const { duration, setDuration, players } = useGameConfig()
+
+  // Recommend ~1 min per player
+  const recommendedDuration = Math.min(10, Math.max(3, players.length))
+
+  const handleSelect = (mins: number) => {
+    setDuration(mins)
+  }
 
   return (
     <div className="min-h-screen gradient-purple-radial safe-top safe-bottom">
@@ -22,25 +30,26 @@ export default function DurationPage() {
               <span className="text-2xl">⏱️</span>
               <h1 className="text-2xl font-bold text-white">Duración</h1>
             </div>
-            <p className="text-purple-300 text-sm">Recomendado según el grupo</p>
+            <p className="text-purple-300 text-sm">Recomendado: ~1 min por jugador</p>
           </div>
         </header>
 
         {/* Duration options */}
         <main className="space-y-3 mb-8">
-          {durations.map((duration) => {
-            const isSelected = duration === selectedDuration
-            const isRecommended = duration === 5
+          {durations.map((mins) => {
+            const isSelected = mins === duration
+            const isRecommended = mins === recommendedDuration
 
             return (
               <button
-                key={duration}
-                className={`w-full card-elevated flex items-center justify-between ${
+                key={mins}
+                onClick={() => handleSelect(mins)}
+                className={`w-full card-elevated flex items-center justify-between transition-all ${
                   isSelected ? 'ring-2 ring-green-500 bg-green-500/10' : ''
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-white text-lg font-semibold">{duration} min</span>
+                  <span className="text-white text-lg font-semibold">{mins} min</span>
                   {isRecommended && (
                     <span className="text-xs bg-purple-600 text-white px-2 py-1 rounded-full">
                       Recomendado
@@ -54,16 +63,10 @@ export default function DurationPage() {
         </main>
 
         {/* Footer buttons */}
-        <footer className="flex gap-3">
+        <footer>
           <button
             onClick={() => navigate(-1)}
-            className="btn btn-secondary flex-1"
-          >
-            Cancelar
-          </button>
-          <button
-            onClick={() => navigate(-1)}
-            className="btn btn-primary flex-1"
+            className="btn btn-primary w-full"
           >
             Guardar
           </button>

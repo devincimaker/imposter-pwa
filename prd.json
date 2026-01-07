@@ -23,7 +23,7 @@
       "Deep linking disabled (game state requires setup)"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
