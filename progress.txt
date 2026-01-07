@@ -15,6 +15,22 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-050
+
+- **What was implemented**: Animations and transitions
+- **Files changed**:
+  - `src/index.css` - CSS keyframes and animation utility classes
+  - `src/pages/CountdownPage.tsx` - Countdown pop animation
+  - `src/pages/RoundResultPage.tsx` - Entrance animations
+  - `src/pages/ResultsPage.tsx` - Victory/defeat animations
+- **Learnings**:
+  - CSS keyframes with forwards fill-mode
+  - `key` prop forces animation replay when value changes
+  - Animation delays via utility classes (.delay-100, etc)
+  - bounceIn effect good for emoji celebrations
+
+---
+
 ## 2026-01-07 - US-040
 
 - **What was implemented**: Exit game confirmation dialog

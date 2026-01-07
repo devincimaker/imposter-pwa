@@ -124,3 +124,10 @@ const strokeDashoffset = circumference * (1 - progress)
 - Component with `isOpen` and `onClose` props
 - Fixed positioning with backdrop click to dismiss
 - Uses `resetSession()` before navigation on confirm
+
+## CSS Animations
+- Keyframe animations in `src/index.css`
+- Utility classes: `.animate-fade-in`, `.animate-bounce-in`, `.animate-countdown-pop`
+- Delay classes: `.delay-100` through `.delay-500`
+- Use `key` prop to re-trigger animations (e.g., countdown number)
+- `.page-enter` for page transition fade-in

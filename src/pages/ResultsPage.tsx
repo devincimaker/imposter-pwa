@@ -52,24 +52,24 @@ export default function ResultsPage() {
           <div className="text-center mb-8">
             {civiliansWin ? (
               <>
-                <span className="text-8xl mb-6 block">🎉</span>
-                <h2 className="text-3xl font-bold text-white mb-2">
+                <span className="text-8xl mb-6 block animate-bounce-in">🎉</span>
+                <h2 className="text-3xl font-bold text-white mb-2 animate-fade-in-up delay-200">
                   ¡Has pillado a los Impostores!
                 </h2>
-                <p className="text-green-400 text-xl">¡Victoria! Ganan los Civiles</p>
+                <p className="text-green-400 text-xl animate-fade-in-up delay-300">¡Victoria! Ganan los Civiles</p>
               </>
             ) : (
               <>
-                <span className="text-8xl mb-6 block">🕵️</span>
-                <h2 className="text-3xl font-bold text-white mb-2">
+                <span className="text-8xl mb-6 block animate-bounce-in">🕵️</span>
+                <h2 className="text-3xl font-bold text-white mb-2 animate-fade-in-up delay-200">
                   ¡Los Impostores ganan!
                 </h2>
-                <p className="text-red-400 text-xl">Los civiles han sido engañados</p>
+                <p className="text-red-400 text-xl animate-fade-in-up delay-300">Los civiles han sido engañados</p>
               </>
             )}
           </div>
 
-          <div className="card w-full">
+          <div className="card w-full animate-scale-in delay-400">
             <h3 className="text-lg font-semibold text-white mb-4">Resumen del juego</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center">

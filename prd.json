@@ -666,7 +666,7 @@
       "Use CSS transitions or framer-motion"
     ],
     "priority": 2,
-    "passes": false,
-    "notes": "Polish for better UX"
+    "passes": true,
+    "notes": "Pure CSS animations via keyframes and utility classes"
   }
 ]
