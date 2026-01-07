@@ -1,17 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig } from '../store/gameStore'
-
-// Available word packs (data will be expanded in US-020)
-const availablePacks = [
-  { id: 'animals', name: 'Animales', icon: '🐾' },
-  { id: 'anime', name: 'Anime', icon: '🎌' },
-  { id: 'movies', name: 'Películas', icon: '🎬' },
-  { id: 'food', name: 'Comida', icon: '🍕' },
-  { id: 'health', name: 'Salud', icon: '🏥' },
-  { id: 'sports', name: 'Deportes', icon: '⚽' },
-  { id: 'school', name: 'Escuela', icon: '📚' },
-  { id: 'fantasy', name: 'Fantasía', icon: '🧙' },
-]
+import { defaultWordPacks } from '../data/wordPacks'
 
 export default function PacksPage() {
   const navigate = useNavigate()
@@ -39,7 +28,7 @@ export default function PacksPage() {
 
         {/* Pack grid */}
         <main className="grid grid-cols-2 gap-4 mb-8">
-          {availablePacks.map((pack) => {
+          {defaultWordPacks.map((pack) => {
             const isSelected = selectedPackIds.includes(pack.id)
             return (
               <button

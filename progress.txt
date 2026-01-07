@@ -10,6 +10,20 @@ Started: 2026-01-07
 
 - Routing: react-router-dom v7 BrowserRouter, `navigate(-1)` for back
 - State: Zustand stores for config + session, helper hooks for derived state
+- Data: Word packs in `src/data/wordPacks.ts` with `getRandomWord()` helper
+
+---
+
+## 2026-01-07 - US-020
+
+- **What was implemented**: Default word packs data with 8 categories
+- **Files changed**:
+  - `src/data/wordPacks.ts` - 8 packs with 30+ words + hints each
+  - `src/pages/PacksPage.tsx` - Now uses actual word pack data
+- **Learnings**:
+  - Each pack has words + hints map for impostor hint mode
+  - `getRandomWord()` helper picks random word from selected packs
+  - Spanish words match original app design
 
 ---
 

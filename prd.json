@@ -36,7 +36,7 @@
       "Reset state on new game"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Consider Zustand for simpler state management"
   },
   {
@@ -49,7 +49,7 @@
       "All configuration options visible on single scroll"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Match reference design with dark theme"
   },
   {
@@ -61,7 +61,7 @@
       "At minimum support 'Clasico' mode for MVP"
     ],
     "priority": 2,
-    "passes": false,
+    "passes": true,
     "notes": "Can expand with more modes later"
   },
   {
@@ -73,7 +73,7 @@
       "Displays count from actual player list"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -86,7 +86,7 @@
       "Default value: 1 or 2 based on player count"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Validate impostor count doesn't exceed reasonable ratio"
   },
   {
@@ -99,7 +99,7 @@
       "When OFF, impostors see no word at all"
     ],
     "priority": 2,
-    "passes": false,
+    "passes": true,
     "notes": "Affects difficulty - hints make it easier for impostors"
   },
   {
@@ -111,7 +111,7 @@
       "At least 1 pack must be selected to start game"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -123,7 +123,7 @@
       "Default: 5 minutes"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -136,7 +136,7 @@
       "Validates minimum requirements before starting"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Minimum 3 players, at least 1 pack selected"
   },
   {
@@ -149,7 +149,7 @@
       "Scrollable list of current players"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -162,7 +162,7 @@
       "Minimum 3 players enforced (can't delete below 3)"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Generic avatar icons, no custom avatars for MVP"
   },
   {
@@ -176,7 +176,7 @@
       "Maximum 24 players enforced"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -201,7 +201,7 @@
       "Single selection (radio-style)"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -214,7 +214,7 @@
       "Save and Cancel buttons at bottom"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": "Recommendation algorithm: ~1 min per player"
   },
   {
@@ -227,7 +227,7 @@
       "Scrollable if many packs"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {
@@ -240,7 +240,7 @@
       "Tap toggles selection"
     ],
     "priority": 1,
-    "passes": false,
+    "passes": true,
     "notes": ""
   },
   {

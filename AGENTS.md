@@ -35,6 +35,8 @@ src/
     ResultsPage.tsx - Game results
   store/          - Zustand state management
     gameStore.ts    - Game config + session stores
+  data/           - Static data
+    wordPacks.ts    - 8 word packs with 30+ words each
   components/     - Reusable UI components
 public/
   icons/          - PWA icons (SVG)
