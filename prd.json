@@ -542,8 +542,8 @@
       "Close button to dismiss"
     ],
     "priority": 3,
-    "passes": false,
-    "notes": ""
+    "passes": true,
+    "notes": "Context-sensitive help based on game phase"
   },
   {
     "id": "US-042",

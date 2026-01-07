@@ -15,6 +15,21 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-041
+
+- **What was implemented**: Help/rules modal
+- **Files changed**:
+  - `src/components/HelpModal.tsx` - Context-sensitive help modal
+  - `src/pages/GamePage.tsx` - Added help button handler
+  - `src/pages/DiscussionPage.tsx` - Added help button handler
+  - `src/pages/VotingPage.tsx` - Added help button handler
+- **Learnings**:
+  - Record type maps GamePhase to content
+  - Numbered list with flexbox for alignment
+  - Phase prop determines which help content to show
+
+---
+
 ## 2026-01-07 - US-050
 
 - **What was implemented**: Animations and transitions

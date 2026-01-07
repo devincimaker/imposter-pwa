@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import { processVote } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
+import HelpModal from '../components/HelpModal'
 
 export default function VotingPage() {
   const navigate = useNavigate()
@@ -11,6 +12,7 @@ export default function VotingPage() {
 
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null)
   const [showExitDialog, setShowExitDialog] = useState(false)
+  const [showHelpModal, setShowHelpModal] = useState(false)
 
   // Filter out eliminated players
   const activePlayers = players.filter(p => !eliminatedPlayerIds.includes(p.id))
@@ -67,7 +69,10 @@ export default function VotingPage() {
           <div className="flex-1 text-center">
             <span className="text-purple-300 text-sm">Votación</span>
           </div>
-          <button className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0">
+          <button
+            onClick={() => setShowHelpModal(true)}
+            className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
+          >
             <span className="text-xl">❓</span>
           </button>
         </header>
@@ -126,6 +131,11 @@ export default function VotingPage() {
       <ExitGameDialog
         isOpen={showExitDialog}
         onClose={() => setShowExitDialog(false)}
+      />
+      <HelpModal
+        isOpen={showHelpModal}
+        onClose={() => setShowHelpModal(false)}
+        phase="voting"
       />
     </div>
   )

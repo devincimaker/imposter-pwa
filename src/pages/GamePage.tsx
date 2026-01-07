@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession, type Player } from '../store/gameStore'
 import { initializeGame } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
+import HelpModal from '../components/HelpModal'
 
 export default function GamePage() {
   const navigate = useNavigate()
@@ -12,6 +13,7 @@ export default function GamePage() {
   const [shuffledPlayers, setShuffledPlayers] = useState<Player[]>([])
   const [cardRevealed, setCardRevealed] = useState(false)
   const [showExitDialog, setShowExitDialog] = useState(false)
+  const [showHelpModal, setShowHelpModal] = useState(false)
 
   // Initialize game on mount if not active
   useEffect(() => {
@@ -71,7 +73,10 @@ export default function GamePage() {
               Jugador {currentPlayerIndex + 1} de {players.length}
             </span>
           </div>
-          <button className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0">
+          <button
+            onClick={() => setShowHelpModal(true)}
+            className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
+          >
             <span className="text-xl">❓</span>
           </button>
         </header>
@@ -159,6 +164,11 @@ export default function GamePage() {
       <ExitGameDialog
         isOpen={showExitDialog}
         onClose={() => setShowExitDialog(false)}
+      />
+      <HelpModal
+        isOpen={showHelpModal}
+        onClose={() => setShowHelpModal(false)}
+        phase="card-reveal"
       />
     </div>
   )

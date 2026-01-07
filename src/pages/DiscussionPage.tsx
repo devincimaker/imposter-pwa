@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import ExitGameDialog from '../components/ExitGameDialog'
+import HelpModal from '../components/HelpModal'
 
 export default function DiscussionPage() {
   const navigate = useNavigate()
@@ -12,6 +13,7 @@ export default function DiscussionPage() {
   const [timeLeft, setTimeLeft] = useState(totalSeconds)
   const [isRunning, setIsRunning] = useState(true)
   const [showExitDialog, setShowExitDialog] = useState(false)
+  const [showHelpModal, setShowHelpModal] = useState(false)
 
   // Timer countdown
   useEffect(() => {
@@ -57,7 +59,10 @@ export default function DiscussionPage() {
           <div className="flex-1 text-center">
             <span className="text-purple-300 text-sm">Discusión</span>
           </div>
-          <button className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0">
+          <button
+            onClick={() => setShowHelpModal(true)}
+            className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
+          >
             <span className="text-xl">❓</span>
           </button>
         </header>
@@ -124,6 +129,11 @@ export default function DiscussionPage() {
       <ExitGameDialog
         isOpen={showExitDialog}
         onClose={() => setShowExitDialog(false)}
+      />
+      <HelpModal
+        isOpen={showHelpModal}
+        onClose={() => setShowHelpModal(false)}
+        phase="discussion"
       />
     </div>
   )

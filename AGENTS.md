@@ -131,3 +131,8 @@ const strokeDashoffset = circumference * (1 - progress)
 - Delay classes: `.delay-100` through `.delay-500`
 - Use `key` prop to re-trigger animations (e.g., countdown number)
 - `.page-enter` for page transition fade-in
+
+## Help Modal Pattern
+- `HelpModal` component with `phase` prop for context-sensitive help
+- `helpContent` object maps GamePhase to title + content array
+- Reused across GamePage, DiscussionPage, VotingPage
