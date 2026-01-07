@@ -1,4 +1,4 @@
-import type { Player, PlayerRole } from '../store/gameStore'
+import type { Player, PlayerRole, WordPack } from '../store/gameStore'
 import { getRandomWord } from '../data/wordPacks'
 
 // Fisher-Yates shuffle algorithm
@@ -22,15 +22,16 @@ export function initializeGame(
   players: Player[],
   selectedPackIds: string[],
   impostorCount: number,
-  hintMode: boolean
+  hintMode: boolean,
+  customPacks: WordPack[] = []
 ): GameInitResult | null {
   // Validate inputs
   if (players.length < 3) return null
   if (selectedPackIds.length === 0) return null
   if (impostorCount < 1 || impostorCount >= players.length) return null
 
-  // Get random word from selected packs
-  const wordResult = getRandomWord(selectedPackIds)
+  // Get random word from selected packs (including custom)
+  const wordResult = getRandomWord(selectedPackIds, customPacks)
   if (!wordResult) return null
 
   const { word: secretWord, hint } = wordResult

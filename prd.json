@@ -651,8 +651,8 @@
       "Custom packs appear in selection grid"
     ],
     "priority": 3,
-    "passes": false,
-    "notes": "Nice-to-have feature for personalization"
+    "passes": true,
+    "notes": "CreatePackPage with word list, icon selector. Custom packs in customPacksStore with persistence"
   },
   {
     "id": "US-050",

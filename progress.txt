@@ -15,6 +15,25 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-049
+
+- **What was implemented**: Custom word pack creation
+- **Files changed**:
+  - `src/store/customPacksStore.ts` - Zustand store for custom packs
+  - `src/pages/CreatePackPage.tsx` - Pack creator UI
+  - `src/pages/PacksPage.tsx` - Show custom packs, delete button
+  - `src/data/wordPacks.ts` - getRandomWord accepts custom packs
+  - `src/utils/gameLogic.ts` - initializeGame accepts custom packs
+  - `src/pages/GamePage.tsx` - Pass custom packs to initializeGame
+  - `src/App.tsx` - Added /packs/create route
+- **Learnings**:
+  - Prefix custom pack IDs with `custom-` to distinguish from defaults
+  - Auto-select newly created packs via togglePack
+  - stopPropagation needed for delete button inside selectable card
+  - Zustand persist for localStorage, same pattern as other stores
+
+---
+
 ## 2026-01-07 - US-048
 
 - **What was implemented**: Settings screen

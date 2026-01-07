@@ -1,10 +1,23 @@
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig } from '../store/gameStore'
+import { useCustomPacks } from '../store/customPacksStore'
 import { defaultWordPacks } from '../data/wordPacks'
 
 export default function PacksPage() {
   const navigate = useNavigate()
   const { selectedPackIds, togglePack } = useGameConfig()
+  const { customPacks, removePack } = useCustomPacks()
+
+  const allPacks = [...defaultWordPacks, ...customPacks]
+
+  const handleRemoveCustomPack = (packId: string, e: React.MouseEvent) => {
+    e.stopPropagation()
+    // Deselect if selected
+    if (selectedPackIds.includes(packId)) {
+      togglePack(packId)
+    }
+    removePack(packId)
+  }
 
   return (
     <div className="min-h-screen gradient-purple-radial safe-top safe-bottom">
@@ -21,15 +34,19 @@ export default function PacksPage() {
             <h1 className="text-2xl font-bold text-white">Seleccionar Paquetes</h1>
             <p className="text-purple-300 text-sm">¡Elige tus temas favoritos!</p>
           </div>
-          <button className="btn btn-secondary px-3 py-2 text-sm">
+          <button
+            onClick={() => navigate('/packs/create')}
+            className="btn btn-secondary px-3 py-2 text-sm"
+          >
             + Crear
           </button>
         </header>
 
         {/* Pack grid */}
         <main className="grid grid-cols-2 gap-4 mb-8">
-          {defaultWordPacks.map((pack) => {
+          {allPacks.map((pack) => {
             const isSelected = selectedPackIds.includes(pack.id)
+            const isCustom = pack.id.startsWith('custom-')
             return (
               <button
                 key={pack.id}
@@ -41,8 +58,20 @@ export default function PacksPage() {
                 {isSelected && (
                   <span className="absolute top-2 right-2 text-green-500 text-xl">✓</span>
                 )}
+                {isCustom && (
+                  <button
+                    onClick={(e) => handleRemoveCustomPack(pack.id, e)}
+                    className="absolute top-2 left-2 text-red-400 hover:text-red-300 text-sm px-1"
+                    title="Eliminar paquete"
+                  >
+                    ✕
+                  </button>
+                )}
                 <span className="text-4xl mb-2">{pack.icon}</span>
-                <span className="text-white font-medium">{pack.name}</span>
+                <span className="text-white font-medium text-sm text-center">{pack.name}</span>
+                {isCustom && (
+                  <span className="text-purple-400 text-xs mt-1">{pack.words.length} palabras</span>
+                )}
               </button>
             )
           })}

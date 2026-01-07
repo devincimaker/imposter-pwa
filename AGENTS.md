@@ -158,3 +158,11 @@ const strokeDashoffset = circumference * (1 - progress)
 - Language placeholder (grayed out for future)
 - About/credits section with version info
 - Uses same toggle switch pattern as hint mode
+
+## Custom Word Packs
+- `src/store/customPacksStore.ts` - Zustand store with persistence
+- `src/pages/CreatePackPage.tsx` - Pack creator with name, icon, word list
+- Minimum 10 words required per pack
+- Custom packs auto-selected after creation
+- `getRandomWord()` accepts custom packs array parameter
+- Pack IDs prefixed with `custom-` to distinguish from defaults

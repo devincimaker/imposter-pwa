@@ -167,8 +167,9 @@ export const defaultWordPacks: WordPack[] = [
   }
 ]
 
-export function getRandomWord(packIds: string[]): { word: string; hint?: string; packId: string } | null {
-  const packs = defaultWordPacks.filter(p => packIds.includes(p.id))
+export function getRandomWord(packIds: string[], customPacks: WordPack[] = []): { word: string; hint?: string; packId: string } | null {
+  const allPacks = [...defaultWordPacks, ...customPacks]
+  const packs = allPacks.filter(p => packIds.includes(p.id))
   if (packs.length === 0) return null
 
   const pack = packs[Math.floor(Math.random() * packs.length)]
@@ -178,6 +179,7 @@ export function getRandomWord(packIds: string[]): { word: string; hint?: string;
   return { word, hint, packId: pack.id }
 }
 
-export function getPackById(packId: string): WordPack | undefined {
-  return defaultWordPacks.find(p => p.id === packId)
+export function getPackById(packId: string, customPacks: WordPack[] = []): WordPack | undefined {
+  const allPacks = [...defaultWordPacks, ...customPacks]
+  return allPacks.find(p => p.id === packId)
 }

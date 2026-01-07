@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession, type Player } from '../store/gameStore'
+import { useCustomPacks } from '../store/customPacksStore'
 import { initializeGame } from '../utils/gameLogic'
 import ExitGameDialog from '../components/ExitGameDialog'
 import HelpModal from '../components/HelpModal'
@@ -11,6 +12,7 @@ export default function GamePage() {
   const navigate = useNavigate()
   const { players, selectedPackIds, impostorCount, hintMode } = useGameConfig()
   const { isActive, playerRoles, currentPlayerIndex, startGame, setPhase, nextPlayer } = useGameSession()
+  const { customPacks } = useCustomPacks()
 
   // Keep screen awake during gameplay
   useWakeLock(true)
@@ -25,7 +27,7 @@ export default function GamePage() {
   // Initialize game on mount if not active
   useEffect(() => {
     if (!isActive) {
-      const result = initializeGame(players, selectedPackIds, impostorCount, hintMode)
+      const result = initializeGame(players, selectedPackIds, impostorCount, hintMode, customPacks)
       if (result) {
         setShuffledPlayers(result.shuffledPlayers)
         startGame(result.playerRoles, result.secretWord, result.firstPlayerIndex)
