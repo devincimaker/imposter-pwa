@@ -188,7 +188,7 @@
       "Default starter names provided (or empty list)"
     ],
     "priority": 2,
-    "passes": false,
+    "passes": true,
     "notes": "Convenience feature for repeat players"
   },
   {

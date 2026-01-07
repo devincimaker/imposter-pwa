@@ -15,6 +15,18 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-015
+
+- **What was implemented**: Player names persistence
+- **Files changed**:
+  - `src/store/gameStore.ts` - Added persist middleware
+- **Learnings**:
+  - Zustand persist middleware: `persist(storeCreator, options)`
+  - `partialize` option to persist only specific state slices
+  - Double parentheses needed for typed stores: `create<T>()(persist(...))`
+
+---
+
 ## 2026-01-07 - US-045
 
 - **What was implemented**: Mobile-optimized touch interactions

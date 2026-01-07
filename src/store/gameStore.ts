@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
 // Types
 export interface Player {
@@ -65,46 +66,55 @@ const defaultConfig: GameConfig = {
   hintMode: false,
 }
 
-export const useGameConfig = create<GameConfig & GameConfigActions>((set) => ({
-  ...defaultConfig,
+export const useGameConfig = create<GameConfig & GameConfigActions>()(
+  persist(
+    (set) => ({
+      ...defaultConfig,
 
-  setPlayers: (players) => set({ players }),
+      setPlayers: (players) => set({ players }),
 
-  addPlayer: (name) => set((state) => {
-    if (state.players.length >= 24) return state
-    const id = Date.now().toString()
-    return { players: [...state.players, { id, name }] }
-  }),
+      addPlayer: (name) => set((state) => {
+        if (state.players.length >= 24) return state
+        const id = Date.now().toString()
+        return { players: [...state.players, { id, name }] }
+      }),
 
-  removePlayer: (id) => set((state) => {
-    if (state.players.length <= 3) return state
-    return { players: state.players.filter(p => p.id !== id) }
-  }),
+      removePlayer: (id) => set((state) => {
+        if (state.players.length <= 3) return state
+        return { players: state.players.filter(p => p.id !== id) }
+      }),
 
-  updatePlayer: (id, name) => set((state) => ({
-    players: state.players.map(p => p.id === id ? { ...p, name } : p)
-  })),
+      updatePlayer: (id, name) => set((state) => ({
+        players: state.players.map(p => p.id === id ? { ...p, name } : p)
+      })),
 
-  setDuration: (duration) => set({ duration }),
+      setDuration: (duration) => set({ duration }),
 
-  setSelectedPacks: (selectedPackIds) => set({ selectedPackIds }),
+      setSelectedPacks: (selectedPackIds) => set({ selectedPackIds }),
 
-  togglePack: (packId) => set((state) => {
-    const isSelected = state.selectedPackIds.includes(packId)
-    if (isSelected && state.selectedPackIds.length <= 1) return state // Keep at least one
-    return {
-      selectedPackIds: isSelected
-        ? state.selectedPackIds.filter(id => id !== packId)
-        : [...state.selectedPackIds, packId]
+      togglePack: (packId) => set((state) => {
+        const isSelected = state.selectedPackIds.includes(packId)
+        if (isSelected && state.selectedPackIds.length <= 1) return state // Keep at least one
+        return {
+          selectedPackIds: isSelected
+            ? state.selectedPackIds.filter(id => id !== packId)
+            : [...state.selectedPackIds, packId]
+        }
+      }),
+
+      setImpostorCount: (impostorCount) => set({ impostorCount }),
+
+      setHintMode: (hintMode) => set({ hintMode }),
+
+      resetConfig: () => set(defaultConfig),
+    }),
+    {
+      name: 'impostor-game-config',
+      // Only persist players - other settings reset each session
+      partialize: (state) => ({ players: state.players }),
     }
-  }),
-
-  setImpostorCount: (impostorCount) => set({ impostorCount }),
-
-  setHintMode: (hintMode) => set({ hintMode }),
-
-  resetConfig: () => set(defaultConfig),
-}))
+  )
+)
 
 // Game Session Store
 interface GameSession {

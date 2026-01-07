@@ -113,3 +113,9 @@ const strokeDashoffset = circumference * (1 - progress)
 - `:active` states alongside `:hover` for touch feedback
 - `.touch-scroll` class for scrollable containers
 - `.card-interactive` for tappable card elements
+
+## State Persistence
+- Zustand `persist` middleware for localStorage
+- Only player names persist between sessions
+- Other config (duration, packs) resets each time
+- Storage key: `impostor-game-config`
