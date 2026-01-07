@@ -636,8 +636,8 @@
       "About/credits section"
     ],
     "priority": 3,
-    "passes": false,
-    "notes": ""
+    "passes": true,
+    "notes": "SettingsPage.tsx with sound/vibration toggles and about section"
   },
   {
     "id": "US-049",

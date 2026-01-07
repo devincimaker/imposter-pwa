@@ -151,3 +151,10 @@ const strokeDashoffset = circumference * (1 - progress)
 - `haptics` object wraps Vibration API: tap, medium, strong, success, error, alert
 - `useFeedback` hook in `src/hooks/useFeedback.ts` respects user settings
 - Settings stored in `src/store/settingsStore.ts` with persistence
+
+## Settings Screen
+- `src/pages/SettingsPage.tsx` - Accessible via gear icon on setup screen
+- Sound and vibration toggle switches
+- Language placeholder (grayed out for future)
+- About/credits section with version info
+- Uses same toggle switch pattern as hint mode

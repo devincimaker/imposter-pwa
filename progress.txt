@@ -15,6 +15,20 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-048
+
+- **What was implemented**: Settings screen
+- **Files changed**:
+  - `src/pages/SettingsPage.tsx` - Settings screen component
+  - `src/pages/SetupPage.tsx` - Connected gear icon and help modal
+  - `src/App.tsx` - Added /settings route
+- **Learnings**:
+  - Reuse toggle switch pattern from setup page
+  - Disabled/opacity-50 for "coming soon" features
+  - navigate(-1) for back button
+
+---
+
 ## 2026-01-07 - US-047
 
 - **What was implemented**: Sound effects and haptic feedback

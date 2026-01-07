@@ -4,6 +4,7 @@ import SetupPage from './pages/SetupPage'
 import PlayersPage from './pages/PlayersPage'
 import DurationPage from './pages/DurationPage'
 import PacksPage from './pages/PacksPage'
+import SettingsPage from './pages/SettingsPage'
 import GamePage from './pages/GamePage'
 import CountdownPage from './pages/CountdownPage'
 import DiscussionPage from './pages/DiscussionPage'
@@ -38,6 +39,7 @@ function AppRoutes() {
         <Route path="/players" element={<PlayersPage />} />
         <Route path="/duration" element={<DurationPage />} />
         <Route path="/packs" element={<PacksPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
 
         {/* Game routes */}
         <Route path="/game" element={<GamePage />} />

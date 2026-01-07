@@ -1,10 +1,13 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
+import HelpModal from '../components/HelpModal'
 
 export default function SetupPage() {
   const navigate = useNavigate()
   const { players, duration, selectedPackIds, impostorCount, hintMode, setImpostorCount, setHintMode } = useGameConfig()
   const resetSession = useGameSession(state => state.resetSession)
+  const [showHelpModal, setShowHelpModal] = useState(false)
 
   // Calculate max impostors (max 1/3 of players)
   const maxImpostors = Math.max(1, Math.floor(players.length / 3))
@@ -20,14 +23,20 @@ export default function SetupPage() {
       <div className="container mx-auto px-4 py-8 max-w-md">
         {/* Header */}
         <header className="flex items-center justify-between mb-8">
-          <button className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0">
+          <button
+            onClick={() => navigate('/settings')}
+            className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
+          >
             <span className="text-xl">⚙️</span>
           </button>
           <div className="flex-1 text-center">
             <div className="text-4xl mb-1">🕵️</div>
             <h1 className="text-3xl font-bold text-white">Impostor</h1>
           </div>
-          <button className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0">
+          <button
+            onClick={() => setShowHelpModal(true)}
+            className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
+          >
             <span className="text-xl">❓</span>
           </button>
         </header>
@@ -144,6 +153,12 @@ export default function SetupPage() {
           )}
         </footer>
       </div>
+
+      <HelpModal
+        isOpen={showHelpModal}
+        onClose={() => setShowHelpModal(false)}
+        phase="setup"
+      />
     </div>
   )
 }
