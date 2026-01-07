@@ -1,0 +1,672 @@
+[
+  {
+    "id": "US-001",
+    "title": "Initialize React PWA with Vite and Tailwind CSS",
+    "acceptanceCriteria": [
+      "React app created with Vite",
+      "Tailwind CSS configured with custom purple/green color palette",
+      "PWA manifest configured for installability",
+      "Service worker for offline support",
+      "Mobile-first responsive design foundation"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Dark theme with purple gradients as primary, green for CTAs"
+  },
+  {
+    "id": "US-002",
+    "title": "Set up React Router for game flow navigation",
+    "acceptanceCriteria": [
+      "Routes for /setup (home), /players, /duration, /packs, /game, /results",
+      "Navigation state preserved between screens",
+      "Back button navigation works correctly",
+      "Deep linking disabled (game state requires setup)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-003",
+    "title": "Create game state management with Context/Zustand",
+    "acceptanceCriteria": [
+      "Global state for game configuration (players, duration, packs, impostor count)",
+      "State for current game session (roles, current player, phase)",
+      "State persists during game session",
+      "Reset state on new game"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Consider Zustand for simpler state management"
+  },
+  {
+    "id": "US-004",
+    "title": "Home/Setup screen layout",
+    "acceptanceCriteria": [
+      "Dark background with spy mascot logo and 'Impostor' title",
+      "Settings (gear) and Help (?) icons in header",
+      "Card-based layout with rounded corners",
+      "All configuration options visible on single scroll"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Match reference design with dark theme"
+  },
+  {
+    "id": "US-005",
+    "title": "Game mode selector on setup screen",
+    "acceptanceCriteria": [
+      "Dropdown/selector showing current mode (default: Clasico)",
+      "Tappable to open mode selection",
+      "At minimum support 'Clasico' mode for MVP"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Can expand with more modes later"
+  },
+  {
+    "id": "US-006",
+    "title": "Player count selector on setup screen",
+    "acceptanceCriteria": [
+      "Shows current player count (default: 5)",
+      "Tappable to navigate to players configuration screen",
+      "Displays count from actual player list"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-007",
+    "title": "Impostor count stepper on setup screen",
+    "acceptanceCriteria": [
+      "Plus/minus buttons to adjust impostor count",
+      "Minimum 1, maximum based on player count (max 1/3 of players)",
+      "Info tooltip explaining impostor role",
+      "Default value: 1 or 2 based on player count"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Validate impostor count doesn't exceed reasonable ratio"
+  },
+  {
+    "id": "US-008",
+    "title": "Impostor hint toggle on setup screen",
+    "acceptanceCriteria": [
+      "Toggle switch for 'Pista para Impostores' (Hint for Impostors)",
+      "Default: OFF",
+      "When ON, impostors see a related/misleading word",
+      "When OFF, impostors see no word at all"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Affects difficulty - hints make it easier for impostors"
+  },
+  {
+    "id": "US-009",
+    "title": "Word packs selector on setup screen",
+    "acceptanceCriteria": [
+      "Shows count of selected packs (e.g., '7 Paquetes')",
+      "Tappable to navigate to packs selection screen",
+      "At least 1 pack must be selected to start game"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-010",
+    "title": "Duration selector on setup screen",
+    "acceptanceCriteria": [
+      "Shows current duration (e.g., '5 min')",
+      "Tappable to navigate to duration selection screen",
+      "Default: 5 minutes"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-011",
+    "title": "Start game button on setup screen",
+    "acceptanceCriteria": [
+      "Green 'Iniciar Juego' button at bottom",
+      "Disabled if configuration invalid (no players, no packs)",
+      "Starts game flow on tap",
+      "Validates minimum requirements before starting"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Minimum 3 players, at least 1 pack selected"
+  },
+  {
+    "id": "US-012",
+    "title": "Players configuration screen",
+    "acceptanceCriteria": [
+      "Header with back arrow and 'Anadir jugadores' title",
+      "Shows player count range (3-24 jugadores)",
+      "Current count displayed prominently",
+      "Scrollable list of current players"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-013",
+    "title": "Player list with edit/delete functionality",
+    "acceptanceCriteria": [
+      "Each player row shows avatar icon and name",
+      "Pencil icon to edit player name inline",
+      "Red X button to remove player",
+      "Minimum 3 players enforced (can't delete below 3)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Generic avatar icons, no custom avatars for MVP"
+  },
+  {
+    "id": "US-014",
+    "title": "Add player input on players screen",
+    "acceptanceCriteria": [
+      "Text input field at bottom for new player name",
+      "Green + button to add player",
+      "Enter key also adds player",
+      "Clears input after adding",
+      "Maximum 24 players enforced"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-015",
+    "title": "Player names persistence",
+    "acceptanceCriteria": [
+      "Player names saved to localStorage",
+      "Names persist between app sessions",
+      "Default starter names provided (or empty list)"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Convenience feature for repeat players"
+  },
+  {
+    "id": "US-016",
+    "title": "Duration selection screen",
+    "acceptanceCriteria": [
+      "Header with back arrow, clock icon, 'Duracion' title",
+      "Subtitle about recommendation based on group size",
+      "List of duration options (1-10 minutes)",
+      "Single selection (radio-style)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-017",
+    "title": "Duration option display and selection",
+    "acceptanceCriteria": [
+      "Each option shows duration in minutes",
+      "Recommended option marked (based on player count)",
+      "Selected option highlighted in green with checkmark",
+      "Save and Cancel buttons at bottom"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Recommendation algorithm: ~1 min per player"
+  },
+  {
+    "id": "US-018",
+    "title": "Word packs selection screen",
+    "acceptanceCriteria": [
+      "Header with back arrow and '+ Crear' button",
+      "Title 'Seleccionar Paquetes' with fun subtitle",
+      "2-column grid of pack cards",
+      "Scrollable if many packs"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-019",
+    "title": "Word pack card display",
+    "acceptanceCriteria": [
+      "Each pack shows icon/illustration and name",
+      "Multi-select enabled (can select multiple packs)",
+      "Selected packs have green background tint and checkmark",
+      "Tap toggles selection"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-020",
+    "title": "Default word packs data",
+    "acceptanceCriteria": [
+      "At least 8 default word packs included",
+      "Categories: Animals, Anime, Movies/TV, Food, Health, Sports, School, Fantasy",
+      "Each pack contains 20+ words minimum",
+      "Words appropriate for all ages"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Words in Spanish to match original app"
+  },
+  {
+    "id": "US-021",
+    "title": "Game initialization and role assignment",
+    "acceptanceCriteria": [
+      "Randomly select impostors from player list",
+      "Randomly select secret word from enabled packs",
+      "If hint mode ON, select related hint word for impostors",
+      "Randomize player order for card reveal",
+      "Store assignments in game state"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Core game logic"
+  },
+  {
+    "id": "US-022",
+    "title": "Player card pre-reveal screen",
+    "acceptanceCriteria": [
+      "Purple gradient background",
+      "Header with X (exit) and ? (help) buttons",
+      "Current player name displayed prominently",
+      "Swipeable card with illustration (hidden state)",
+      "Instruction text: 'Desliza hacia arriba' (Swipe up)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Pass-the-phone mechanic - privacy layer"
+  },
+  {
+    "id": "US-023",
+    "title": "Card swipe reveal interaction",
+    "acceptanceCriteria": [
+      "Card responds to vertical swipe/drag gesture",
+      "Card slides up to reveal content beneath",
+      "Smooth animation on reveal",
+      "Cannot un-reveal once shown"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Use framer-motion or similar for gestures"
+  },
+  {
+    "id": "US-024",
+    "title": "Civilian card revealed state",
+    "acceptanceCriteria": [
+      "Blue group icon displayed",
+      "Role text: 'Civil' in blue",
+      "Secret word displayed: 'Tu palabra es: [WORD]'",
+      "Instruction: 'La palabra es secreta. Da pistas sin revelarla.'",
+      "'Jugador siguiente' button to proceed"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-025",
+    "title": "Impostor card revealed state (no hint mode)",
+    "acceptanceCriteria": [
+      "Red spy icon displayed",
+      "Role text: 'Impostor' in red",
+      "Message: 'No tienes palabra'",
+      "Instruction: 'Aqui no hay pistas... Engana a todos para ganar.'",
+      "'Jugador siguiente' button to proceed"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Shown when hint toggle is OFF"
+  },
+  {
+    "id": "US-026",
+    "title": "Impostor card revealed state (hint mode)",
+    "acceptanceCriteria": [
+      "Red spy icon displayed",
+      "Role text: 'Impostor' in red",
+      "Hint word displayed: 'Tu pista es: [HINT_WORD]'",
+      "Instruction explaining hint is related but not the actual word",
+      "'Jugador siguiente' button to proceed"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Shown when hint toggle is ON"
+  },
+  {
+    "id": "US-027",
+    "title": "Last player card with discussion button",
+    "acceptanceCriteria": [
+      "Same card reveal flow as other players",
+      "After reveal, footer shows 'Todos han visto su palabra!'",
+      "Button changes to 'Iniciar discusion' instead of 'Jugador siguiente'",
+      "Tapping proceeds to countdown screen"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-028",
+    "title": "Pre-discussion countdown screen",
+    "acceptanceCriteria": [
+      "Full purple gradient background",
+      "Shows randomly selected first player: '[NAME] empieza'",
+      "'Preparate!' text",
+      "Large countdown number: 3, 2, 1",
+      "Auto-transitions to discussion screen after countdown"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Random first player adds fairness"
+  },
+  {
+    "id": "US-029",
+    "title": "Discussion timer screen",
+    "acceptanceCriteria": [
+      "Header with X (exit) and ? (help) buttons",
+      "Speech bubble icon with 'Debate' title",
+      "Instructions about giving word clues",
+      "Large circular countdown timer",
+      "Timer matches selected duration"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-030",
+    "title": "Discussion timer functionality",
+    "acceptanceCriteria": [
+      "Timer counts down from selected duration",
+      "Visual circular progress indicator",
+      "Timer can be stopped early with 'Votar' button",
+      "'Votar' button is green CTA at bottom",
+      "Optional: audio alert when time runs out"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Timer is advisory, not mandatory"
+  },
+  {
+    "id": "US-031",
+    "title": "Voting screen layout",
+    "acceptanceCriteria": [
+      "Header with X (exit) and ? (help) buttons",
+      "Ballot box icon with 'Votacion' title",
+      "Instructions about group consensus",
+      "Question: 'Quien creen que es el Impostor?'",
+      "2-column grid of player cards"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-032",
+    "title": "Voting player selection",
+    "acceptanceCriteria": [
+      "All players (including eliminated) shown initially",
+      "Eliminated players not shown in subsequent rounds",
+      "Tap player card to select",
+      "Selected card has dark background and green checkmark",
+      "Only one player can be selected at a time"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-033",
+    "title": "Voting confirmation flow",
+    "acceptanceCriteria": [
+      "Before selection: only 'Volver a Discusion' button shown",
+      "After selection: 'Confirmar Voto' button appears (green)",
+      "'Volver a Discusion' returns to timer (resets? or continues?)",
+      "Confirming vote proceeds to result screen"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Two-step confirmation prevents accidents"
+  },
+  {
+    "id": "US-034",
+    "title": "Result screen - Impostor caught (game continues)",
+    "acceptanceCriteria": [
+      "Caught spy illustration (hands up, surprised)",
+      "Title: 'Has pillado a un Impostor!'",
+      "Subtitle: 'Solo queda X por atrapar'",
+      "Card showing eliminated impostor name",
+      "'Sigue Jugando' button to continue"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Shown when impostor caught but more remain"
+  },
+  {
+    "id": "US-035",
+    "title": "Result screen - Wrong vote (civilian eliminated)",
+    "acceptanceCriteria": [
+      "Annoyed civilian illustration (arms crossed)",
+      "Title: 'Respuesta incorrecta!'",
+      "Subtitle: 'Has eliminado a un Civil'",
+      "Card showing eliminated civilian name",
+      "Message: 'El impostor sigue entre vosotros'",
+      "'Sigue Jugando' button to continue"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Game continues with fewer civilians"
+  },
+  {
+    "id": "US-036",
+    "title": "Result screen - Civilians win",
+    "acceptanceCriteria": [
+      "Victory illustration (civilians celebrating, caught impostor)",
+      "Title: 'Has pillado a los Impostores!'",
+      "Subtitle: 'Victoria! Ganan los Civiles'",
+      "Game summary card showing secret word and all impostors",
+      "'Nuevo Juego' button returns to setup"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Final win screen when all impostors caught"
+  },
+  {
+    "id": "US-037",
+    "title": "Result screen - Impostors win",
+    "acceptanceCriteria": [
+      "Impostor victory illustration",
+      "Title indicating impostors won",
+      "Game summary card showing secret word and who were impostors",
+      "'Nuevo Juego' button returns to setup"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Win condition: civilians too few to continue or all eliminated"
+  },
+  {
+    "id": "US-038",
+    "title": "Game continuation logic after vote",
+    "acceptanceCriteria": [
+      "Track eliminated players (both civilians and impostors)",
+      "Check win conditions after each vote",
+      "Civilians win: all impostors eliminated",
+      "Impostors win: civilians fewer than or equal to impostors",
+      "Continue: impostors remain and civilians can still win"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": "Core game logic"
+  },
+  {
+    "id": "US-039",
+    "title": "Continue game flow after partial result",
+    "acceptanceCriteria": [
+      "Excluded eliminated players from voting",
+      "Return to discussion timer screen",
+      "Same word remains in play",
+      "Track which round of discussion"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-040",
+    "title": "Exit game confirmation",
+    "acceptanceCriteria": [
+      "X button on all game screens triggers confirmation",
+      "Confirmation dialog: 'Salir del juego?'",
+      "Confirm exits to setup screen",
+      "Cancel returns to current game screen",
+      "Exiting clears current game state"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Prevent accidental game exit"
+  },
+  {
+    "id": "US-041",
+    "title": "Help/rules modal",
+    "acceptanceCriteria": [
+      "? button opens help modal/drawer",
+      "Explains game rules clearly",
+      "Context-sensitive (different help for each phase)",
+      "Close button to dismiss"
+    ],
+    "priority": 3,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-042",
+    "title": "Hint word generation for impostors",
+    "acceptanceCriteria": [
+      "Each word in packs has associated hint words",
+      "Hint is related but different category",
+      "Example: if word is 'Pizza', hint could be 'Restaurant'",
+      "Hint should help impostor blend in without knowing exact word"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Required for hint mode feature"
+  },
+  {
+    "id": "US-043",
+    "title": "PWA installability",
+    "acceptanceCriteria": [
+      "Valid manifest.json with app name, icons, theme colors",
+      "Service worker registered",
+      "Install prompt appears on supported browsers",
+      "App works when added to home screen"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-044",
+    "title": "Offline support",
+    "acceptanceCriteria": [
+      "App shell cached for offline use",
+      "Word packs cached locally",
+      "Game fully playable offline",
+      "No network requests required during gameplay"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Party game - often played without wifi"
+  },
+  {
+    "id": "US-045",
+    "title": "Mobile-optimized touch interactions",
+    "acceptanceCriteria": [
+      "All buttons minimum 44px touch target",
+      "Swipe gestures work smoothly on mobile",
+      "No hover-dependent interactions",
+      "Scroll momentum on lists"
+    ],
+    "priority": 1,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-046",
+    "title": "Screen wake lock during game",
+    "acceptanceCriteria": [
+      "Screen stays awake during active game",
+      "Uses Wake Lock API where supported",
+      "Falls back gracefully on unsupported browsers",
+      "Released when game ends or app backgrounded"
+    ],
+    "priority": 3,
+    "passes": false,
+    "notes": "Prevents screen timeout during discussion"
+  },
+  {
+    "id": "US-047",
+    "title": "Sound effects and haptic feedback",
+    "acceptanceCriteria": [
+      "Optional sound effects for key moments",
+      "Countdown beeps (3, 2, 1)",
+      "Timer end alert",
+      "Victory/defeat sounds",
+      "Haptic feedback on button taps (where supported)",
+      "Mute option in settings"
+    ],
+    "priority": 3,
+    "passes": false,
+    "notes": "Enhances party game atmosphere"
+  },
+  {
+    "id": "US-048",
+    "title": "Settings screen",
+    "acceptanceCriteria": [
+      "Accessible from gear icon on setup screen",
+      "Sound on/off toggle",
+      "Vibration on/off toggle",
+      "Language selection (future)",
+      "About/credits section"
+    ],
+    "priority": 3,
+    "passes": false,
+    "notes": ""
+  },
+  {
+    "id": "US-049",
+    "title": "Custom word pack creation",
+    "acceptanceCriteria": [
+      "'+ Crear' button on packs screen opens creator",
+      "Input pack name",
+      "Add words one by one",
+      "Minimum 10 words required",
+      "Save pack to localStorage",
+      "Custom packs appear in selection grid"
+    ],
+    "priority": 3,
+    "passes": false,
+    "notes": "Nice-to-have feature for personalization"
+  },
+  {
+    "id": "US-050",
+    "title": "Animations and transitions",
+    "acceptanceCriteria": [
+      "Smooth page transitions",
+      "Card flip/reveal animations",
+      "Countdown number animations",
+      "Timer progress animation",
+      "Result screen entrance animations",
+      "Use CSS transitions or framer-motion"
+    ],
+    "priority": 2,
+    "passes": false,
+    "notes": "Polish for better UX"
+  }
+]

@@ -1,0 +1,33 @@
+# Ralph Progress Log
+Started: 2026-01-07
+
+## Codebase Patterns
+
+- Tailwind v4: Use `@tailwindcss/vite` plugin, theme via `@theme` in CSS
+- PWA: `vite-plugin-pwa` with autoUpdate registration
+- Colors: Purple primary, Green CTA, custom dark-* backgrounds
+- Mobile: 44px min touch targets, safe-area-insets
+
+---
+
+## 2026-01-07 - US-001
+
+- **What was implemented**: React PWA foundation with Vite and Tailwind CSS v4
+- **Files changed**:
+  - `package.json` - Project config with scripts
+  - `vite.config.ts` - Vite + Tailwind + PWA plugins
+  - `tsconfig.json`, `tsconfig.node.json` - TypeScript config
+  - `index.html` - HTML entry with PWA meta tags
+  - `src/main.tsx` - React entry point
+  - `src/App.tsx` - Main app with placeholder UI
+  - `src/index.css` - Tailwind + custom purple/green theme
+  - `src/vite-env.d.ts` - Vite type declarations
+  - `public/` - Icons, favicon, robots.txt
+  - `AGENTS.md` - Agent learnings documented
+- **Learnings**:
+  - Tailwind v4 dropped `tailwind.config.js`, uses `@theme` directive instead
+  - Cannot use `@apply` with self-referential classes in v4
+  - SVG icons work fine for PWA manifest
+  - `workbox-window` needed for PWA service worker client
+
+---
