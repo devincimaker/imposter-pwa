@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession, type Player } from '../store/gameStore'
 import { initializeGame } from '../utils/gameLogic'
+import ExitGameDialog from '../components/ExitGameDialog'
 
 export default function GamePage() {
   const navigate = useNavigate()
@@ -10,6 +11,7 @@ export default function GamePage() {
 
   const [shuffledPlayers, setShuffledPlayers] = useState<Player[]>([])
   const [cardRevealed, setCardRevealed] = useState(false)
+  const [showExitDialog, setShowExitDialog] = useState(false)
 
   // Initialize game on mount if not active
   useEffect(() => {
@@ -46,9 +48,7 @@ export default function GamePage() {
   }
 
   const handleExit = () => {
-    if (window.confirm('¿Salir del juego? Se perderá el progreso.')) {
-      navigate('/')
-    }
+    setShowExitDialog(true)
   }
 
   if (!currentPlayer) {
@@ -155,6 +155,11 @@ export default function GamePage() {
           )}
         </footer>
       </div>
+
+      <ExitGameDialog
+        isOpen={showExitDialog}
+        onClose={() => setShowExitDialog(false)}
+      />
     </div>
   )
 }

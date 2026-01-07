@@ -15,6 +15,22 @@ Started: 2026-01-07
 
 ---
 
+## 2026-01-07 - US-040
+
+- **What was implemented**: Exit game confirmation dialog
+- **Files changed**:
+  - `src/components/ExitGameDialog.tsx` - Reusable confirmation dialog
+  - `src/pages/GamePage.tsx` - Added exit dialog
+  - `src/pages/DiscussionPage.tsx` - Added exit dialog
+  - `src/pages/VotingPage.tsx` - Added exit dialog
+  - `src/pages/RoundResultPage.tsx` - Added exit dialog
+- **Learnings**:
+  - Modal pattern: fixed + z-50 + backdrop with onClick
+  - Replaced window.confirm with custom styled dialog
+  - Reset game state before navigating away
+
+---
+
 ## 2026-01-07 - US-015
 
 - **What was implemented**: Player names persistence

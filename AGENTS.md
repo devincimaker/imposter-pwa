@@ -119,3 +119,8 @@ const strokeDashoffset = circumference * (1 - progress)
 - Only player names persist between sessions
 - Other config (duration, packs) resets each time
 - Storage key: `impostor-game-config`
+
+## Modal/Dialog Pattern
+- Component with `isOpen` and `onClose` props
+- Fixed positioning with backdrop click to dismiss
+- Uses `resetSession()` before navigation on confirm

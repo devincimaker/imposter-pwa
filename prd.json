@@ -529,7 +529,7 @@
       "Exiting clears current game state"
     ],
     "priority": 2,
-    "passes": false,
+    "passes": true,
     "notes": "Prevent accidental game exit"
   },
   {

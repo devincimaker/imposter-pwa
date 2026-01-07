@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import { processVote } from '../utils/gameLogic'
+import ExitGameDialog from '../components/ExitGameDialog'
 
 export default function VotingPage() {
   const navigate = useNavigate()
@@ -9,6 +10,7 @@ export default function VotingPage() {
   const { playerRoles, eliminatedPlayerIds, eliminatePlayer, setPhase, endGame, secretWord } = useGameSession()
 
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null)
+  const [showExitDialog, setShowExitDialog] = useState(false)
 
   // Filter out eliminated players
   const activePlayers = players.filter(p => !eliminatedPlayerIds.includes(p.id))
@@ -48,9 +50,7 @@ export default function VotingPage() {
   }
 
   const handleExit = () => {
-    if (window.confirm('¿Salir del juego? Se perderá el progreso.')) {
-      navigate('/')
-    }
+    setShowExitDialog(true)
   }
 
   return (
@@ -122,6 +122,11 @@ export default function VotingPage() {
           </button>
         </footer>
       </div>
+
+      <ExitGameDialog
+        isOpen={showExitDialog}
+        onClose={() => setShowExitDialog(false)}
+      />
     </div>
   )
 }

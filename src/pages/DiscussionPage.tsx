@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
+import ExitGameDialog from '../components/ExitGameDialog'
 
 export default function DiscussionPage() {
   const navigate = useNavigate()
@@ -10,6 +11,7 @@ export default function DiscussionPage() {
   const totalSeconds = duration * 60
   const [timeLeft, setTimeLeft] = useState(totalSeconds)
   const [isRunning, setIsRunning] = useState(true)
+  const [showExitDialog, setShowExitDialog] = useState(false)
 
   // Timer countdown
   useEffect(() => {
@@ -38,9 +40,7 @@ export default function DiscussionPage() {
   }
 
   const handleExit = () => {
-    if (window.confirm('¿Salir del juego? Se perderá el progreso.')) {
-      navigate('/')
-    }
+    setShowExitDialog(true)
   }
 
   return (
@@ -120,6 +120,11 @@ export default function DiscussionPage() {
           </button>
         </footer>
       </div>
+
+      <ExitGameDialog
+        isOpen={showExitDialog}
+        onClose={() => setShowExitDialog(false)}
+      />
     </div>
   )
 }

@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useGameSession } from '../store/gameStore'
 import type { Player } from '../store/gameStore'
+import ExitGameDialog from '../components/ExitGameDialog'
 
 interface RoundResultState {
   eliminatedPlayer: Player
@@ -12,6 +14,7 @@ export default function RoundResultPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { setPhase } = useGameSession()
+  const [showExitDialog, setShowExitDialog] = useState(false)
 
   const state = location.state as RoundResultState | null
 
@@ -75,11 +78,22 @@ export default function RoundResultPage() {
             </p>
           )}
 
-          <button onClick={handleContinue} className="btn btn-primary w-full">
+          <button onClick={handleContinue} className="btn btn-primary w-full mb-3">
             Sigue Jugando
+          </button>
+          <button
+            onClick={() => setShowExitDialog(true)}
+            className="btn btn-secondary w-full"
+          >
+            Terminar Partida
           </button>
         </div>
       </div>
+
+      <ExitGameDialog
+        isOpen={showExitDialog}
+        onClose={() => setShowExitDialog(false)}
+      />
     </div>
   )
 }
