@@ -104,3 +104,12 @@ const strokeDashoffset = circumference * (1 - progress)
 - `/game/voting` → Player selection
 - `/game/result` → Round outcome (continue or final)
 - `/results` → Final game results
+
+## Mobile Touch Optimizations
+- 44px minimum touch targets on all interactive elements
+- `touch-action: manipulation` prevents double-tap zoom
+- `-webkit-overflow-scrolling: touch` for iOS scroll momentum
+- `overscroll-behavior-y: contain` prevents pull-to-refresh
+- `:active` states alongside `:hover` for touch feedback
+- `.touch-scroll` class for scrollable containers
+- `.card-interactive` for tappable card elements
