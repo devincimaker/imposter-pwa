@@ -52,7 +52,7 @@ export default function PacksPage() {
                 key={pack.id}
                 onClick={() => togglePack(pack.id)}
                 className={`card-elevated flex flex-col items-center py-6 relative transition-all ${
-                  isSelected ? 'ring-2 ring-green-500 bg-green-500/10' : ''
+                  isSelected ? 'ring-2 ring-green-500 !bg-green-950' : ''
                 }`}
               >
                 {isSelected && (
