@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig } from '../store/gameStore'
 
@@ -7,11 +8,24 @@ export default function DurationPage() {
   const navigate = useNavigate()
   const { duration, setDuration, players } = useGameConfig()
 
+  // Local state for pending selection (not committed until Save)
+  const [pendingDuration, setPendingDuration] = useState(duration)
+
   // Recommend ~1 min per player
   const recommendedDuration = Math.min(10, Math.max(3, players.length))
 
   const handleSelect = (mins: number) => {
-    setDuration(mins)
+    setPendingDuration(mins)
+  }
+
+  const handleSave = () => {
+    setDuration(pendingDuration)
+    navigate(-1)
+  }
+
+  const handleCancel = () => {
+    // Don't save changes, just go back
+    navigate(-1)
   }
 
   return (
@@ -20,7 +34,7 @@ export default function DurationPage() {
         {/* Header */}
         <header className="flex items-center gap-4 mb-8">
           <button
-            onClick={() => navigate(-1)}
+            onClick={handleCancel}
             className="btn btn-secondary w-11 h-11 flex items-center justify-center rounded-full p-0"
           >
             <span className="text-xl">←</span>
@@ -37,7 +51,7 @@ export default function DurationPage() {
         {/* Duration options */}
         <main className="space-y-3 mb-8">
           {durations.map((mins) => {
-            const isSelected = mins === duration
+            const isSelected = mins === pendingDuration
             const isRecommended = mins === recommendedDuration
 
             return (
@@ -63,12 +77,18 @@ export default function DurationPage() {
         </main>
 
         {/* Footer buttons */}
-        <footer>
+        <footer className="space-y-3">
           <button
-            onClick={() => navigate(-1)}
+            onClick={handleSave}
             className="btn btn-primary w-full"
           >
             Guardar
+          </button>
+          <button
+            onClick={handleCancel}
+            className="btn btn-secondary w-full"
+          >
+            Cancelar
           </button>
         </footer>
       </div>
