@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession, type Player } from '../store/gameStore'
 import { useCustomPacks } from '../store/customPacksStore'
@@ -21,8 +21,15 @@ export default function GamePage() {
 
   const [shuffledPlayers, setShuffledPlayers] = useState<Player[]>([])
   const [cardRevealed, setCardRevealed] = useState(false)
+  const [hasSeenCard, setHasSeenCard] = useState(false) // Track if player has seen the card at least once
   const [showExitDialog, setShowExitDialog] = useState(false)
   const [showHelpModal, setShowHelpModal] = useState(false)
+
+  // Swipe-and-hold state
+  const [dragOffset, setDragOffset] = useState(0)
+  const dragStartY = useRef(0)
+  const isDragging = useRef(false)
+  const cardRef = useRef<HTMLDivElement>(null)
 
   // Initialize game on mount if not active
   useEffect(() => {
@@ -43,9 +50,70 @@ export default function GamePage() {
   const currentRole = playerRoles.find(r => r.playerId === currentPlayer?.id)
   const isLastPlayer = currentPlayerIndex === players.length - 1
 
-  const handleRevealCard = () => {
-    feedback.reveal()
-    setCardRevealed(true)
+  // Threshold for revealing the card (pixels to drag up)
+  const REVEAL_THRESHOLD = 100
+
+  // Handle touch/pointer start
+  const handleDragStart = useCallback((clientY: number) => {
+    isDragging.current = true
+    dragStartY.current = clientY
+  }, [])
+
+  // Handle touch/pointer move
+  const handleDragMove = useCallback((clientY: number) => {
+    if (!isDragging.current) return
+
+    const delta = dragStartY.current - clientY // Positive when dragging up
+    const offset = Math.max(0, Math.min(delta, REVEAL_THRESHOLD * 1.5)) // Clamp
+    setDragOffset(offset)
+
+    // If dragged past threshold, mark as revealed and play sound
+    if (offset >= REVEAL_THRESHOLD && !cardRevealed) {
+      setCardRevealed(true)
+      if (!hasSeenCard) {
+        feedback.reveal()
+        setHasSeenCard(true)
+      }
+    }
+  }, [cardRevealed, hasSeenCard, feedback])
+
+  // Handle touch/pointer end - card drops back
+  const handleDragEnd = useCallback(() => {
+    isDragging.current = false
+    setDragOffset(0)
+    setCardRevealed(false)
+  }, [])
+
+  // Touch event handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    handleDragStart(e.touches[0].clientY)
+  }
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    handleDragMove(e.touches[0].clientY)
+  }
+
+  const handleTouchEnd = () => {
+    handleDragEnd()
+  }
+
+  // Mouse event handlers (for desktop testing)
+  const handleMouseDown = (e: React.MouseEvent) => {
+    handleDragStart(e.clientY)
+  }
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    handleDragMove(e.clientY)
+  }
+
+  const handleMouseUp = () => {
+    handleDragEnd()
+  }
+
+  const handleMouseLeave = () => {
+    if (isDragging.current) {
+      handleDragEnd()
+    }
   }
 
   const handleNextPlayer = () => {
@@ -56,6 +124,8 @@ export default function GamePage() {
     } else {
       nextPlayer()
       setCardRevealed(false)
+      setHasSeenCard(false)
+      setDragOffset(0)
     }
   }
 
@@ -98,21 +168,20 @@ export default function GamePage() {
             <h2 className="text-3xl font-bold text-white mb-6">{currentPlayer.name}</h2>
           </div>
 
-          {!cardRevealed ? (
-            // Card face down
-            <button
-              onClick={handleRevealCard}
-              className="card w-full max-w-xs aspect-[3/4] flex items-center justify-center active:scale-95 transition-transform"
-            >
-              <div className="text-center">
-                <span className="text-6xl mb-4 block">🎴</span>
-                <p className="text-purple-300">Toca para ver tu carta</p>
-                <p className="text-purple-300 text-sm">Solo tú debes verla</p>
-              </div>
-            </button>
-          ) : (
-            // Card revealed
-            <div className="card w-full max-w-xs aspect-[3/4] flex items-center justify-center">
+          {/* Swipe-and-hold card container */}
+          <div
+            ref={cardRef}
+            className="relative w-full max-w-xs aspect-[3/4] select-none touch-none"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseLeave}
+          >
+            {/* Revealed content (background) */}
+            <div className="card absolute inset-0 flex items-center justify-center overflow-hidden">
               {currentRole?.isImpostor ? (
                 // Impostor card
                 <div className="text-center">
@@ -130,7 +199,7 @@ export default function GamePage() {
                     <>
                       <p className="text-gray-300 text-sm">No tienes palabra</p>
                       <p className="text-gray-400 text-xs mt-4">
-                        Engaña a todos para ganar
+                        Aquí no hay pistas... Engaña a todos para ganar
                       </p>
                     </>
                   )}
@@ -143,17 +212,37 @@ export default function GamePage() {
                   <p className="text-gray-300 text-sm mb-2">Tu palabra es:</p>
                   <p className="text-2xl font-bold text-white">{currentRole?.word}</p>
                   <p className="text-gray-400 text-xs mt-4">
-                    Da pistas sin revelarla
+                    La palabra es secreta. Da pistas sin revelarla
                   </p>
                 </div>
               )}
             </div>
-          )}
+
+            {/* Cover card (foreground) - slides up when dragged */}
+            <div
+              className="card absolute inset-0 flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform duration-100"
+              style={{
+                transform: `translateY(-${dragOffset}px)`,
+                opacity: cardRevealed ? 0 : 1,
+                pointerEvents: cardRevealed ? 'none' : 'auto',
+              }}
+            >
+              <div className="text-center">
+                <span className="text-6xl mb-4 block">🎴</span>
+                <p className="text-purple-300">Desliza hacia arriba</p>
+                <p className="text-purple-300 text-sm">Solo tú debes verla</p>
+                {/* Swipe indicator */}
+                <div className="mt-4 flex flex-col items-center animate-bounce">
+                  <span className="text-purple-400 text-2xl">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </main>
 
         {/* Footer */}
         <footer>
-          {cardRevealed && (
+          {hasSeenCard && (
             <>
               {isLastPlayer && (
                 <p className="text-center text-purple-300 text-sm mb-4">

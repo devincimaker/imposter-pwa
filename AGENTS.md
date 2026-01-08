@@ -173,3 +173,13 @@ const strokeDashoffset = circumference * (1 - progress)
 - Solution: `const hasTransitioned = useRef(false)` + check `!hasTransitioned.current` before transition
 - Set `hasTransitioned.current = true` before calling `setPhase` and `navigate`
 - Pattern applies to any useEffect that runs side-effects at a terminal condition
+
+## Swipe-and-Hold Card Reveal Pattern
+- Uses touch events (touchstart, touchmove, touchend) + mouse events for desktop
+- Track drag offset with useState, drag start position with useRef
+- Cover card translates up with `transform: translateY(-${offset}px)`
+- On release (touchend/mouseup), reset dragOffset to 0 (cover drops back)
+- Separate state: `hasSeenCard` persists after reveal, `cardRevealed` resets on release
+- Use `touch-none` class to prevent browser scroll during drag
+- Calculate delta as `startY - currentY` (positive when dragging up)
+- Threshold (~100px) determines when card is considered "revealed"
