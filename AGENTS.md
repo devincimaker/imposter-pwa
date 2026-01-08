@@ -166,3 +166,10 @@ const strokeDashoffset = circumference * (1 - progress)
 - Custom packs auto-selected after creation
 - `getRandomWord()` accepts custom packs array parameter
 - Pack IDs prefixed with `custom-` to distinguish from defaults
+
+## useEffect Transition Guard Pattern
+- When useEffect triggers navigation/state changes at end of countdown, use a ref guard
+- Problem: `setPhase()` causes re-render, count still 0, else branch runs again → infinite loop
+- Solution: `const hasTransitioned = useRef(false)` + check `!hasTransitioned.current` before transition
+- Set `hasTransitioned.current = true` before calling `setPhase` and `navigate`
+- Pattern applies to any useEffect that runs side-effects at a terminal condition

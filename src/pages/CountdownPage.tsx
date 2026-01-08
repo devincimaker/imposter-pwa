@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameConfig, useGameSession } from '../store/gameStore'
 import { useFeedback } from '../hooks/useFeedback'
@@ -9,6 +9,7 @@ export default function CountdownPage() {
   const { firstPlayerIndex, setPhase } = useGameSession()
   const { feedback } = useFeedback()
   const [count, setCount] = useState(3)
+  const hasTransitioned = useRef(false)
 
   const firstPlayer = players[firstPlayerIndex] || players[0]
 
@@ -18,8 +19,9 @@ export default function CountdownPage() {
       feedback.countdown(count as 3 | 2 | 1)
       const timer = setTimeout(() => setCount(count - 1), 1000)
       return () => clearTimeout(timer)
-    } else {
-      // Countdown finished, play go sound and navigate
+    } else if (!hasTransitioned.current) {
+      // Countdown finished, play go sound and navigate (only once)
+      hasTransitioned.current = true
       feedback.go()
       setPhase('discussion')
       navigate('/game/discussion')
